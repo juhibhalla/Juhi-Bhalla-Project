@@ -1,0 +1,475 @@
+<title>BI and Finance Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one study column with a sticky subject index; each subject opens with a diagram, then compact reference tables and code. */
+:root {
+  --paper: #f7f8fa; --sheet: #ffffff; --fg: #1c2330; --muted: #5b6577; --rule: #dce1e8;
+  --ink: #2a5a92; --ink-soft: #e4edf7; --ochre: #b7791f; --ochre-soft: #f8eedc;
+  --pos: #2f7d4f; --neg: #b8443f; --code: #eef1f5;
+  --display: "Source Serif 4", Georgia, serif; --body: "Source Sans 3", "Segoe UI", Arial, sans-serif; --mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #12161d; --sheet: #1a2029; --fg: #e3e8ef; --muted: #9aa5b6; --rule: #2d3543;
+  --ink: #7fb0e6; --ink-soft: #1e3147; --ochre: #e0a84f; --ochre-soft: #3a2d17;
+  --pos: #63c08a; --neg: #e47a74; --code: #0f141a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #12161d; --sheet: #1a2029; --fg: #e3e8ef; --muted: #9aa5b6; --rule: #2d3543;
+  --ink: #7fb0e6; --ink-soft: #1e3147; --ochre: #e0a84f; --ochre-soft: #3a2d17;
+  --pos: #63c08a; --neg: #e47a74; --code: #0f141a; color-scheme: dark }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 72px; }
+header h1 { font: 700 clamp(30px, 6vw, 44px)/1.1 var(--display); margin: 0 0 8px; text-wrap: balance; }
+header p { color: var(--muted); margin: 0; max-width: 62ch; }
+.eyebrow { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); margin: 24px 0 0; padding-block: 10px; display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+nav a { color: var(--muted); font-weight: 600; text-decoration: none; font-size: 14px; }
+nav a:hover, nav a:focus-visible { color: var(--ink); }
+section.subject { padding-top: 40px; }
+h2 { font: 700 28px/1.2 var(--display); margin: 0 0 6px; text-wrap: balance; }
+h2 + .lede { color: var(--muted); margin: 0 0 18px; max-width: 64ch; }
+h3 { font: 600 19px/1.3 var(--display); margin: 26px 0 8px; }
+p { max-width: 68ch; margin: 0 0 10px; }
+.figure { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 10px; margin: 10px 0 14px; overflow-x: auto; }
+.figure figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+svg { display: block; max-width: 100%; height: auto; }
+svg text { fill: var(--fg); font-family: var(--body); }
+svg .muted { fill: var(--muted); }
+svg .total { fill: var(--ink); }
+svg .down { fill: var(--neg); }
+svg .up { fill: var(--pos); }
+svg .accent { fill: var(--ochre); }
+svg .soft { fill: var(--ink-soft); }
+svg .line { stroke: var(--rule); stroke-width: 1; fill: none; }
+svg .stroke-ink { stroke: var(--ink); fill: none; stroke-width: 2; }
+svg .stroke-muted { stroke: var(--muted); fill: none; stroke-width: 1.5; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); margin: 8px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+td:first-child { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+pre { background: var(--code); border: 1px solid var(--rule); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font: 13.5px/1.55 var(--mono); margin: 6px 0 14px; }
+code { font: 13.5px var(--mono); background: var(--code); padding: 1px 4px; border-radius: 4px; }
+pre code { background: none; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+.cell { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+.cell h4 { margin: 6px 0 2px; font-size: 15px; }
+.cell p { font-size: 14px; color: var(--muted); margin: 0; }
+.steps { list-style: none; padding: 0; margin: 10px 0 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.steps li { font: 600 13px var(--mono); background: var(--ink-soft); color: var(--ink); border-radius: 6px; padding: 5px 9px; }
+.steps li.hot { background: var(--ochre-soft); color: var(--ochre); }
+.steps .arrow { background: none; color: var(--muted); padding: 0 2px; }
+.ladder { display: grid; gap: 6px; margin: 10px 0 14px; }
+.rung { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; }
+.rung b { font: 600 13px var(--mono); color: var(--ink); }
+.rung span { font-size: 14px; min-width: 0; }
+.tag { display: inline-block; font: 600 11px var(--mono); padding: 2px 7px; border-radius: 999px; margin-right: 4px; }
+.tag.fixed { background: var(--ochre-soft); color: var(--ochre); }
+.tag.view { background: var(--ink-soft); color: var(--ink); }
+.note { background: var(--ochre-soft); border-left: 3px solid var(--ochre); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 10px 0 14px; }
+.note p { margin: 0; }
+.partition-a td { background: var(--ink-soft); }
+@media (max-width: 560px) { .rung { grid-template-columns: 1fr; } }
+@media print { nav, body::before { display: none; } .figure, .table-wrap, pre { break-inside: avoid; } section.subject { break-before: page; } section.subject:first-of-type { break-before: auto; } }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Study guide · Juhi Bhalla</div>
+  <h1>BI and Finance Field Guide</h1>
+  <p>Financial terms, SQL, Tableau and Sigma in one place, with a diagram for each idea. Built for BI Analyst and Data Analyst interview prep. All figures are worked examples, not real company data.</p>
+</header>
+
+<nav aria-label="Subjects">
+  <a href="#finance">Finance</a><a href="#unit">Unit economics</a><a href="#instruments">Instruments</a><a href="#sql">SQL</a><a href="#tableau">Tableau</a><a href="#sigma">Sigma</a>
+</nav>
+
+<!-- FINANCE -->
+<section class="subject" id="finance">
+  <div class="eyebrow">Subject 1</div>
+  <h2>Financial statements and terms</h2>
+  <p class="lede">Every financial analysis starts from three statements. The income statement is easiest to understand as a waterfall: revenue at the top, costs taken away step by step, profit at the bottom.</p>
+
+  <h3>Income statement (P&amp;L) as a waterfall</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 700 280" role="img" aria-label="Waterfall from revenue 100 to net income 8">
+      <line class="line" x1="30" y1="230" x2="690" y2="230"/>
+      <line class="line" x1="30" y1="130" x2="690" y2="130" stroke-dasharray="3 4"/>
+      <text class="muted" x="26" y="234" text-anchor="end" font-size="11">0</text>
+      <text class="muted" x="26" y="134" text-anchor="end" font-size="11">50</text>
+      <text class="muted" x="26" y="34" text-anchor="end" font-size="11">100</text>
+      <line class="line" x1="30" y1="30" x2="690" y2="30" stroke-dasharray="3 4"/>
+      <!-- bars: x = 40 + i*72, width 48 -->
+      <rect class="total" x="40" y="30" width="48" height="200"/>
+      <rect class="down" x="112" y="30" width="48" height="120"/>
+      <rect class="total" x="184" y="150" width="48" height="80"/>
+      <rect class="down" x="256" y="150" width="48" height="50"/>
+      <rect class="total" x="328" y="200" width="48" height="30"/>
+      <rect class="down" x="400" y="200" width="48" height="6"/>
+      <rect class="total" x="472" y="206" width="48" height="24"/>
+      <rect class="down" x="544" y="206" width="48" height="8"/>
+      <rect class="up" x="616" y="214" width="48" height="16"/>
+      <g font-size="12" font-weight="600" text-anchor="middle">
+        <text x="64" y="24">100</text><text x="136" y="24">−60</text><text x="208" y="144">40</text>
+        <text x="280" y="144">−25</text><text x="352" y="194">15</text><text x="424" y="194">−3</text>
+        <text x="496" y="200">12</text><text x="568" y="200">−4</text><text x="640" y="208">8</text>
+      </g>
+      <g font-size="11" text-anchor="middle" class="muted">
+        <text class="muted" x="64" y="248">Revenue</text><text class="muted" x="136" y="248">COGS</text><text class="muted" x="208" y="248">Gross profit</text>
+        <text class="muted" x="280" y="248">Opex</text><text class="muted" x="352" y="248">EBITDA</text><text class="muted" x="424" y="248">D&amp;A</text>
+        <text class="muted" x="496" y="248">EBIT</text><text class="muted" x="568" y="248">Int. &amp; tax</text><text class="muted" x="640" y="248">Net income</text>
+      </g>
+      <g font-size="11"><rect class="total" x="40" y="262" width="10" height="10"/><text class="muted" x="56" y="271">Subtotal</text>
+      <rect class="down" x="120" y="262" width="10" height="10"/><text class="muted" x="136" y="271">Cost taken away</text>
+      <rect class="up" x="250" y="262" width="10" height="10"/><text class="muted" x="266" y="271">Bottom line</text></g>
+    </svg>
+    <figcaption>Example company with revenue of 100. Gross margin 40%, EBITDA margin 15%, net margin 8%.</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table>
+    <thead><tr><th>Statement</th><th>Answers</th><th>Key lines</th></tr></thead>
+    <tbody>
+      <tr><td>Income statement (P&amp;L)</td><td>Did we make money over the period?</td><td>Revenue, COGS, gross profit, opex, EBITDA, EBIT, net income</td></tr>
+      <tr><td>Balance sheet</td><td>What do we own and owe on one date?</td><td>Assets = Liabilities + Equity</td></tr>
+      <tr><td>Cash flow statement</td><td>Where did cash come from and go?</td><td>Operating, investing and financing cash flow; free cash flow = operating cash flow − capex</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Balance sheet: the equation that always balances</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Assets of 100 equal liabilities 60 plus equity 40">
+      <rect class="total" x="40" y="20" width="240" height="130" rx="4"/>
+      <text x="160" y="80" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--sheet)">Assets 100</text>
+      <text x="160" y="102" text-anchor="middle" font-size="12" style="fill:var(--sheet)">cash, inventory, receivables, equipment</text>
+      <text x="320" y="92" text-anchor="middle" font-size="26" font-weight="700">=</text>
+      <rect class="down" x="360" y="20" width="240" height="78" rx="4"/>
+      <text x="480" y="56" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--sheet)">Liabilities 60</text>
+      <text x="480" y="76" text-anchor="middle" font-size="12" style="fill:var(--sheet)">loans, payables, accrued expenses</text>
+      <rect class="up" x="360" y="98" width="240" height="52" rx="4"/>
+      <text x="480" y="122" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--sheet)">Equity 40</text>
+      <text x="480" y="140" text-anchor="middle" font-size="12" style="fill:var(--sheet)">share capital, retained earnings</text>
+    </svg>
+    <figcaption>Debt-to-equity here is 60 ÷ 40 = 1.5.</figcaption>
+  </figure>
+
+  <h3>Key ratios</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ratio</th><th>Formula</th><th>Reads as</th></tr></thead>
+    <tbody>
+      <tr><td>Gross margin</td><td>Gross profit ÷ Revenue</td><td>Profit left after product cost</td></tr>
+      <tr><td>EBITDA margin</td><td>EBITDA ÷ Revenue</td><td>Operating profitability</td></tr>
+      <tr><td>Net margin</td><td>Net income ÷ Revenue</td><td>Profit kept from each rupee of sales</td></tr>
+      <tr><td>ROE</td><td>Net income ÷ Equity</td><td>Return earned for shareholders</td></tr>
+      <tr><td>Current ratio</td><td>Current assets ÷ Current liabilities</td><td>Can it pay short-term bills? Above 1 is healthier</td></tr>
+      <tr><td>Debt-to-equity</td><td>Total debt ÷ Equity</td><td>How much the business relies on borrowing</td></tr>
+      <tr><td>Inventory turnover</td><td>COGS ÷ Average inventory</td><td>How fast stock sells</td></tr>
+      <tr><td>DSO</td><td>Receivables ÷ Revenue × 365</td><td>Days it takes customers to pay</td></tr>
+      <tr><td>P/E</td><td>Share price ÷ EPS</td><td>Price paid for each rupee of earnings</td></tr>
+      <tr><td>EV/EBITDA</td><td>(Market cap + Debt − Cash) ÷ EBITDA</td><td>Valuation that ignores how the company is financed</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Accounting terms you'll hear from Finance</h3>
+  <div class="grid">
+    <div class="cell"><h4>Month-end close</h4><p>Finalising the books each month: record transactions and accruals, reconcile, review, report.</p></div>
+    <div class="cell"><h4>General ledger</h4><p>Master record of every accounting entry, grouped by account.</p></div>
+    <div class="cell"><h4>Accrual</h4><p>Revenue or expense recorded when earned or incurred, not when cash moves.</p></div>
+    <div class="cell"><h4>Reconciliation</h4><p>Checking two records agree, such as ledger against bank or billing, and explaining gaps.</p></div>
+    <div class="cell"><h4>Variance analysis</h4><p>Actual vs budget or forecast, split into price, volume and mix.</p></div>
+    <div class="cell"><h4>Time value of money</h4><p>₹100 today grows to ₹110 in a year at 10%, so future cash is worth less today. PV = FV ÷ (1 + r)ⁿ.</p></div>
+    <div class="cell"><h4>NPV and IRR</h4><p>NPV above 0 means the investment adds value. IRR is the rate at which NPV is 0.</p></div>
+    <div class="cell"><h4>CAGR</h4><p>(End ÷ Start)^(1 ÷ years) − 1. Smooth yearly growth rate.</p></div>
+  </div>
+</section>
+
+<!-- UNIT ECONOMICS -->
+<section class="subject" id="unit">
+  <div class="eyebrow">Subject 2</div>
+  <h2>Contribution margin and unit economics</h2>
+  <p class="lede">Unit economics is the P&amp;L of one unit. Contribution margin is what each sale leaves after variable costs, to cover fixed costs and then profit. Worked example: one washing machine sold online, brand's view, GST excluded.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 680 280" role="img" aria-label="Waterfall from 30,000 revenue down to CM3 of 3,000">
+      <line class="line" x1="30" y1="230" x2="670" y2="230"/>
+      <!-- scale: 200px = 30,000 ; x = 40 + i*90, width 56 -->
+      <rect class="total" x="40" y="30" width="56" height="200"/>
+      <rect class="down" x="130" y="30" width="56" height="140"/>
+      <rect class="total" x="220" y="170" width="56" height="60"/>
+      <rect class="down" x="310" y="170" width="56" height="30"/>
+      <rect class="total" x="400" y="200" width="56" height="30"/>
+      <rect class="down" x="490" y="200" width="56" height="10"/>
+      <rect class="up" x="580" y="210" width="56" height="20"/>
+      <g font-size="12" font-weight="600" text-anchor="middle">
+        <text x="68" y="24">₹30,000</text><text x="158" y="24">−₹21,000</text><text x="248" y="164">₹9,000</text>
+        <text x="338" y="164">−₹4,500</text><text x="428" y="194">₹4,500</text><text x="518" y="194">−₹1,500</text><text x="608" y="204">₹3,000</text>
+      </g>
+      <g font-size="11" text-anchor="middle">
+        <text class="muted" x="68" y="248">Revenue</text><text class="muted" x="158" y="248">Product cost</text><text class="muted" x="248" y="248">CM1 (30%)</text>
+        <text class="muted" x="338" y="248">Fulfilment</text><text class="muted" x="428" y="248">CM2 (15%)</text><text class="muted" x="518" y="248">Marketing</text><text class="muted" x="608" y="248">CM3 (10%)</text>
+      </g>
+      <text class="muted" x="338" y="266" font-size="10" text-anchor="middle">commission, shipping,</text>
+      <text class="muted" x="338" y="278" font-size="10" text-anchor="middle">payment, returns, install</text>
+    </svg>
+    <figcaption>If fixed costs are ₹30 lakh a month, break-even = ₹30,00,000 ÷ ₹3,000 = 1,000 units.</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Level</th><th>Formula</th><th>Question it answers</th></tr></thead>
+    <tbody>
+      <tr><td>CM1</td><td>Net revenue − product cost</td><td>Is the product itself profitable?</td></tr>
+      <tr><td>CM2</td><td>CM1 − fulfilment (commission, shipping, payment, returns)</td><td>Still profitable once delivered?</td></tr>
+      <tr><td>CM3</td><td>CM2 − marketing (ads, coupons)</td><td>Still profitable after paying to win the sale?</td></tr>
+      <tr><td>EBITDA</td><td>Total CM3 − fixed costs</td><td>Is the whole business profitable?</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><p><b>Why discounts hurt:</b> an extra ₹1,500 discount (5% of price) cuts CM3 from ₹3,000 to ₹1,650, a 45% drop. Volume must rise about 82% just to earn the same total contribution.</p></div>
+  <p><b>Customer-level view:</b> CAC = marketing spend ÷ new customers. LTV = contribution per order × orders in a customer's lifetime. An LTV:CAC of 3:1 or better is healthy.</p>
+</section>
+
+<!-- INSTRUMENTS -->
+<section class="subject" id="instruments">
+  <div class="eyebrow">Subject 3</div>
+  <h2>Financial instruments</h2>
+  <p class="lede">Instruments differ mainly in risk and expected return. The chart places them roughly; it shows the usual order, not exact values.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 640 300" role="img" aria-label="Risk and return ladder from money market to derivatives">
+      <line class="stroke-muted" x1="60" y1="260" x2="620" y2="260"/>
+      <line class="stroke-muted" x1="60" y1="260" x2="60" y2="20"/>
+      <polygon class="accent" points="620,260 610,255 610,265"/>
+      <polygon class="accent" points="60,20 55,30 65,30"/>
+      <text class="muted" x="340" y="290" text-anchor="middle" font-size="12">Higher risk →</text>
+      <text class="muted" x="22" y="140" text-anchor="middle" font-size="12" transform="rotate(-90 22 140)">Higher expected return →</text>
+      <path class="stroke-ink" d="M100 235 Q 340 200 580 50" stroke-dasharray="5 5"/>
+      <g font-size="12" font-weight="600">
+        <circle class="total" cx="100" cy="235" r="7"/><text x="108" y="255">Money market</text>
+        <circle class="total" cx="190" cy="215" r="7"/><text x="198" y="235">Government bonds</text>
+        <circle class="total" cx="270" cy="192" r="7"/><text x="278" y="212">Corporate bonds</text>
+        <circle class="total" cx="350" cy="160" r="7"/><text x="358" y="180">Mutual funds / ETFs</text>
+        <circle class="total" cx="420" cy="130" r="7"/><text x="428" y="150">REITs</text>
+        <circle class="total" cx="480" cy="100" r="7"/><text x="488" y="120">Equities</text>
+        <circle class="down" cx="580" cy="50" r="7"/><text x="520" y="36">Derivatives (leveraged)</text>
+      </g>
+    </svg>
+    <figcaption>Illustrative only. Derivatives used for hedging can reduce a company's risk; used for speculation they amplify it.</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Instrument</th><th>What it is</th><th>Key terms</th></tr></thead>
+    <tbody>
+      <tr><td>Equity</td><td>Part-ownership of a company</td><td>Dividend, EPS, market cap, P/E</td></tr>
+      <tr><td>Bond</td><td>A loan to a company or government</td><td>Coupon, face value, maturity, yield; prices fall when rates rise</td></tr>
+      <tr><td>Money market</td><td>Very short-term, low-risk debt</td><td>Treasury bills, commercial paper, certificates of deposit</td></tr>
+      <tr><td>Mutual fund / ETF</td><td>Pooled investment in many securities</td><td>NAV, expense ratio; ETFs trade on exchanges</td></tr>
+      <tr><td>Forward</td><td>Private deal to buy or sell later at a fixed price</td><td>Used to hedge currency or commodity prices</td></tr>
+      <tr><td>Future</td><td>Standardised forward traded on an exchange</td><td>Margin, settled daily (mark-to-market)</td></tr>
+      <tr><td>Option</td><td>Right, not obligation, to buy (call) or sell (put)</td><td>Strike price, premium, expiry</td></tr>
+      <tr><td>Swap</td><td>Exchange of cash flows</td><td>Interest rate swap (fixed for floating), currency swap</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- SQL -->
+<section class="subject" id="sql">
+  <div class="eyebrow">Subject 4</div>
+  <h2>SQL</h2>
+  <p class="lede">Two pictures explain most interview questions: the order a query actually runs in, and what each join keeps.</p>
+
+  <h3>The order a query runs in</h3>
+  <ul class="steps" aria-label="Query execution order">
+    <li>FROM / JOIN</li><li class="arrow">→</li><li>WHERE</li><li class="arrow">→</li><li>GROUP BY</li><li class="arrow">→</li><li>HAVING</li><li class="arrow">→</li><li>SELECT</li><li class="arrow">→</li><li class="hot">Window functions</li><li class="arrow">→</li><li>DISTINCT</li><li class="arrow">→</li><li>ORDER BY</li><li class="arrow">→</li><li>LIMIT</li>
+  </ul>
+  <p>SELECT runs late, so a column alias can't be used in WHERE. Window functions run after grouping, so they can't go in WHERE either; filter them in an outer query.</p>
+
+  <h3>What each join keeps</h3>
+  <figure class="figure">
+    <svg viewBox="0 0 680 150" role="img" aria-label="Venn diagrams for inner, left, right and full outer joins">
+      <defs>
+        <clipPath id="clipA1"><circle cx="65" cy="62" r="38"/></clipPath>
+        <clipPath id="clipA2"><circle cx="235" cy="62" r="38"/></clipPath>
+      </defs>
+      <!-- INNER -->
+      <circle cx="65" cy="62" r="38" class="stroke-muted"/><circle cx="105" cy="62" r="38" class="stroke-muted"/>
+      <circle cx="105" cy="62" r="38" class="total" clip-path="url(#clipA1)"/>
+      <circle cx="65" cy="62" r="38" class="stroke-muted"/><circle cx="105" cy="62" r="38" class="stroke-muted"/>
+      <text x="85" y="122" text-anchor="middle" font-size="13" font-weight="600">INNER</text>
+      <text class="muted" x="85" y="140" text-anchor="middle" font-size="11">matches only</text>
+      <!-- LEFT -->
+      <circle cx="235" cy="62" r="38" class="total"/><circle cx="275" cy="62" r="38" class="stroke-muted"/>
+      <text x="255" y="122" text-anchor="middle" font-size="13" font-weight="600">LEFT</text>
+      <text class="muted" x="255" y="140" text-anchor="middle" font-size="11">all of A + matches</text>
+      <!-- RIGHT -->
+      <circle cx="445" cy="62" r="38" class="total"/><circle cx="405" cy="62" r="38" class="stroke-muted"/>
+      <text x="425" y="122" text-anchor="middle" font-size="13" font-weight="600">RIGHT</text>
+      <text class="muted" x="425" y="140" text-anchor="middle" font-size="11">all of B + matches</text>
+      <!-- FULL -->
+      <circle cx="575" cy="62" r="38" class="total"/><circle cx="615" cy="62" r="38" class="total"/>
+      <circle cx="575" cy="62" r="38" class="stroke-muted"/><circle cx="615" cy="62" r="38" class="stroke-muted"/>
+      <text x="595" y="122" text-anchor="middle" font-size="13" font-weight="600">FULL OUTER</text>
+      <text class="muted" x="595" y="140" text-anchor="middle" font-size="11">everything; used to reconcile</text>
+      <g font-size="11" font-weight="600"><text class="muted" x="40" y="20">A</text><text class="muted" x="124" y="20">B</text></g>
+    </svg>
+    <figcaption>Left table A, right table B. Shaded area is what the join returns.</figcaption>
+  </figure>
+
+  <h3>How a window function works</h3>
+  <p><code>SUM(revenue) OVER (PARTITION BY region ORDER BY month)</code> keeps every row and adds a running total that restarts for each region. GROUP BY would collapse the rows instead.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Region</th><th>Month</th><th class="num">Revenue</th><th class="num">Running total</th><th class="num">LAG(revenue)</th></tr></thead>
+    <tbody>
+      <tr class="partition-a"><td>North</td><td>Jan</td><td class="num">100</td><td class="num">100</td><td class="num">NULL</td></tr>
+      <tr class="partition-a"><td>North</td><td>Feb</td><td class="num">120</td><td class="num">220</td><td class="num">100</td></tr>
+      <tr class="partition-a"><td>North</td><td>Mar</td><td class="num">90</td><td class="num">310</td><td class="num">120</td></tr>
+      <tr><td>South</td><td>Jan</td><td class="num">80</td><td class="num">80</td><td class="num">NULL</td></tr>
+      <tr><td>South</td><td>Feb</td><td class="num">95</td><td class="num">175</td><td class="num">80</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Core syntax</h3>
+<pre><code>SELECT region, COUNT(*) AS orders, SUM(amount) AS revenue
+FROM sales
+WHERE order_date &gt;= '2025-01-01'
+GROUP BY region
+HAVING SUM(amount) &gt; 100000
+ORDER BY revenue DESC;
+
+CASE WHEN amount &gt;= 50000 THEN 'High' ELSE 'Low' END
+COALESCE(discount, 0)            -- first non-NULL value
+NULLIF(denominator, 0)           -- avoids divide-by-zero</code></pre>
+
+  <h3>Patterns interviewers ask for</h3>
+<pre><code>-- Top 3 per category
+SELECT * FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) AS rn
+  FROM product_sales) t
+WHERE rn &lt;= 3;
+
+-- Month-on-month growth %
+SELECT month, revenue,
+  100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
+        / NULLIF(LAG(revenue) OVER (ORDER BY month), 0) AS mom_pct
+FROM monthly;
+
+-- Reconcile two sources
+SELECT COALESCE(a.id, b.id) AS id, a.amount AS ledger, b.amount AS billing
+FROM ledger a FULL OUTER JOIN billing b ON a.id = b.id
+WHERE a.id IS NULL OR b.id IS NULL OR a.amount &lt;&gt; b.amount;</code></pre>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Ranking function</th><th>Ties at 2nd place give</th></tr></thead>
+    <tbody>
+      <tr><td>ROW_NUMBER</td><td>1, 2, 3, 4 (always unique)</td></tr>
+      <tr><td>RANK</td><td>1, 2, 2, 4 (skips after ties)</td></tr>
+      <tr><td>DENSE_RANK</td><td>1, 2, 2, 3 (no gaps)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- TABLEAU -->
+<section class="subject" id="tableau">
+  <div class="eyebrow">Subject 5</div>
+  <h2>Tableau</h2>
+  <p class="lede">Most Tableau confusion comes from two things: the order filters and calculations run in, and the level of detail a calculation is computed at.</p>
+
+  <h3>Order of operations</h3>
+  <ul class="steps" aria-label="Tableau order of operations">
+    <li>Extract filters</li><li class="arrow">→</li><li>Data source filters</li><li class="arrow">→</li><li class="hot">Context filters</li><li class="arrow">→</li><li class="hot">FIXED LOD</li><li class="arrow">→</li><li>Dimension filters</li><li class="arrow">→</li><li>INCLUDE / EXCLUDE LOD</li><li class="arrow">→</li><li>Measure filters</li><li class="arrow">→</li><li>Table calculations</li><li class="arrow">→</li><li>Table calc filters</li>
+  </ul>
+  <div class="note"><p>A normal dimension filter runs after FIXED, so it won't change a FIXED result. Right-click the filter and choose <b>Add to Context</b> to make it apply first.</p></div>
+
+  <h3>Level of detail (LOD) expressions</h3>
+  <p>Imagine a view showing sales by <b>Region</b>. Each LOD computes at a different level from that view:</p>
+  <div class="ladder">
+    <div class="rung"><b>Total</b><span><code>{ FIXED : SUM([Sales]) }</code> grand total on every row</span></div>
+    <div class="rung"><b>Region</b><span><span class="tag view">view level</span> <code>SUM([Sales])</code>, or <code>{ EXCLUDE [Customer] : … }</code> from a finer view</span></div>
+    <div class="rung"><b>Customer</b><span><span class="tag fixed">FIXED</span> <code>{ FIXED [Customer] : SUM([Sales]) }</code> per customer, ignores the view</span></div>
+    <div class="rung"><b>Order</b><span><code>{ INCLUDE [Order ID] : SUM([Sales]) }</code> computes per order, then rolls up to the view</span></div>
+  </div>
+
+  <h3>Calculation syntax</h3>
+<pre><code>IF [Profit] &gt; 0 THEN "Profit" ELSE "Loss" END
+SUM([Profit]) / SUM([Sales])                 // ratio: aggregate first
+ZN([Sales])  ·  IFNULL([Region], "Unknown")  ·  COUNTD([Customer ID])
+DATETRUNC('month', [Order Date])  ·  DATEDIFF('day', [Order Date], [Ship Date])
+RUNNING_SUM(SUM([Sales]))                    // running total
+WINDOW_AVG(SUM([Sales]), -2, 0)              // 3-period moving average
+SUM([Sales]) / TOTAL(SUM([Sales]))           // % of total
+{ FIXED [Customer] : MIN([Order Date]) }     // first purchase, for cohorts</code></pre>
+
+  <h3>Choosing a chart</h3>
+  <div class="grid">
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><polyline class="stroke-ink" points="8,48 30,38 52,42 74,24 96,28 114,12"/><line class="line" x1="6" y1="54" x2="116" y2="54"/></svg><h4>Line</h4><p>Trend over time</p></div>
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><rect class="total" x="8" y="8" width="100" height="9"/><rect class="total" x="8" y="22" width="76" height="9"/><rect class="total" x="8" y="36" width="52" height="9"/><rect class="total" x="8" y="50" width="30" height="7"/></svg><h4>Sorted bar</h4><p>Compare categories</p></div>
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><rect class="soft" x="8" y="20" width="104" height="20"/><rect class="total" x="8" y="26" width="78" height="8"/><rect class="accent" x="94" y="16" width="3" height="28"/></svg><h4>Bullet</h4><p>Actual vs target</p></div>
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><rect class="total" x="8" y="10" width="16" height="44"/><rect class="down" x="30" y="10" width="16" height="18"/><rect class="up" x="52" y="28" width="16" height="8"/><rect class="down" x="74" y="28" width="16" height="12"/><rect class="total" x="96" y="40" width="16" height="14"/></svg><h4>Waterfall</h4><p>Bridge or variance</p></div>
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><circle class="total" cx="20" cy="44" r="4"/><circle class="total" cx="38" cy="36" r="4"/><circle class="total" cx="56" cy="38" r="4"/><circle class="total" cx="72" cy="24" r="4"/><circle class="total" cx="92" cy="18" r="4"/><circle class="accent" cx="104" cy="44" r="4"/></svg><h4>Scatter</h4><p>Relationship, outliers</p></div>
+    <div class="cell"><svg viewBox="0 0 120 60" aria-hidden="true"><g><rect class="total" x="8" y="6" width="20" height="14"/><rect class="total" x="30" y="6" width="20" height="14" opacity=".75"/><rect class="total" x="52" y="6" width="20" height="14" opacity=".55"/><rect class="total" x="74" y="6" width="20" height="14" opacity=".4"/><rect class="total" x="8" y="22" width="20" height="14"/><rect class="total" x="30" y="22" width="20" height="14" opacity=".65"/><rect class="total" x="52" y="22" width="20" height="14" opacity=".45"/><rect class="total" x="8" y="38" width="20" height="14"/><rect class="total" x="30" y="38" width="20" height="14" opacity=".6"/></g></svg><h4>Heatmap</h4><p>Cohort retention</p></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Connection</th><th>Use when</th><th>Watch out</th></tr></thead>
+    <tbody>
+      <tr><td>Relationship</td><td>Tables at different levels of detail</td><td>Default; avoids duplicate rows</td></tr>
+      <tr><td>Join</td><td>Merging tables at the same level</td><td>Duplicates can inflate totals</td></tr>
+      <tr><td>Blend</td><td>Separate data sources</td><td>Secondary source is aggregated</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- SIGMA -->
+<section class="subject" id="sigma">
+  <div class="eyebrow">Subject 6</div>
+  <h2>Sigma</h2>
+  <p class="lede">Sigma is a cloud BI tool that looks like a spreadsheet but queries the data warehouse live. You build with formulas and grouping; Sigma writes the SQL.</p>
+  <figure class="figure">
+    <svg viewBox="0 0 680 236" role="img" aria-label="Users work in a spreadsheet interface, Sigma generates SQL, the warehouse runs it and returns results">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="accent"/></marker></defs>
+      <rect class="soft" x="20" y="50" width="170" height="110" rx="8"/>
+      <text x="105" y="84" text-anchor="middle" font-size="15" font-weight="700">You</text>
+      <text class="muted" x="105" y="106" text-anchor="middle" font-size="12">spreadsheet interface,</text>
+      <text class="muted" x="105" y="122" text-anchor="middle" font-size="12">formulas, pivots, charts</text>
+      <rect class="total" x="255" y="50" width="170" height="110" rx="8"/>
+      <text x="340" y="84" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--sheet)">Sigma workbook</text>
+      <text x="340" y="106" text-anchor="middle" font-size="12" style="fill:var(--sheet)">turns your actions</text>
+      <text x="340" y="122" text-anchor="middle" font-size="12" style="fill:var(--sheet)">into SQL</text>
+      <rect class="soft" x="490" y="50" width="170" height="110" rx="8"/>
+      <text x="575" y="84" text-anchor="middle" font-size="15" font-weight="700">Cloud warehouse</text>
+      <text class="muted" x="575" y="106" text-anchor="middle" font-size="12">Snowflake, BigQuery,</text>
+      <text class="muted" x="575" y="122" text-anchor="middle" font-size="12">Databricks, Redshift</text>
+      <line x1="192" y1="85" x2="252" y2="85" style="stroke:var(--ochre)" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="427" y1="85" x2="487" y2="85" style="stroke:var(--ochre)" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="487" y1="130" x2="427" y2="130" style="stroke:var(--ochre)" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="252" y1="130" x2="192" y2="130" style="stroke:var(--ochre)" stroke-width="2" marker-end="url(#arr)"/>
+      <text class="muted" x="457" y="76" text-anchor="middle" font-size="11">SQL</text>
+      <text class="muted" x="457" y="148" text-anchor="middle" font-size="11">results</text>
+      <path d="M105 160 Q 105 192 340 192 Q 575 192 575 162" style="stroke:var(--pos)" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+      <text x="340" y="226" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--pos)">Input tables write budgets and adjustments back to the warehouse</text>
+    </svg>
+    <figcaption>No data is copied into Sigma; it always queries the warehouse directly.</figcaption>
+  </figure>
+  <div class="grid">
+    <div class="cell"><h4>Workbook and pages</h4><p>The main file, with tabs like a dashboard.</p></div>
+    <div class="cell"><h4>Table, pivot, chart</h4><p>The data elements you build on each page.</p></div>
+    <div class="cell"><h4>Grouping</h4><p>Group rows and add subtotals at each level; replaces many LOD-style calculations.</p></div>
+    <div class="cell"><h4>Input tables</h4><p>Users type budgets or targets that save back to the warehouse.</p></div>
+    <div class="cell"><h4>Controls</h4><p>Filters, date ranges and drop-downs that drive several elements.</p></div>
+    <div class="cell"><h4>Data models</h4><p>Reusable, governed sources so everyone uses the same logic.</p></div>
+  </div>
+<pre><code>Sum([Revenue])  ·  CountDistinct([Customer ID])
+If([Profit] &gt; 0, "Profit", "Loss")  ·  Coalesce([Region], "Unknown")
+DateTrunc("month", [Order Date])  ·  DateDiff("day", [Order Date], [Ship Date])
+Sum([Profit]) / Sum([Revenue])          // margin: aggregate first
+CumulativeSum([Revenue])  ·  Lag([Revenue], 1)  ·  Rank([Revenue])</code></pre>
+  <p class="eyebrow" style="text-transform:none;letter-spacing:0">Check exact function names in Sigma's documentation; some differ slightly from Excel.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Sigma</th><th>Tableau / Power BI</th></tr></thead>
+    <tbody>
+      <tr><td>Interface</td><td>Spreadsheet first</td><td>Visualization first</td></tr>
+      <tr><td>Data</td><td>Always live on the warehouse</td><td>Extracts or imported models, or live</td></tr>
+      <tr><td>Write-back</td><td>Built in (input tables)</td><td>Limited or add-ons</td></tr>
+      <tr><td>Best fit</td><td>Finance and Excel-heavy teams on a cloud warehouse</td><td>Rich dashboards and broad BI use</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</div>
