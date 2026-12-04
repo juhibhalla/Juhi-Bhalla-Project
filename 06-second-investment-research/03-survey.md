@@ -3,7 +3,7 @@
 **Google Forms settings:** *Collect email addresses* = OFF · *Limit to 1 response* = OFF (it forces sign-in) · No file-upload questions.
 
 **Intro text (paste at top of form):**
-> I'm a student doing research on how young working people start investing. This is anonymous — please don't share your name, PAN, account numbers or exact amounts. There are no right answers, and I'm not giving or selling any investment advice. Takes about 4 minutes. Thank you!
+> Hi! 👋 I work in product and I'm researching how young professionals start investing, and what happens after that first investment. It takes about 4 minutes and it's completely anonymous: please don't share your name, PAN, account numbers or exact amounts. There are no right or wrong answers, and I'm not giving or selling any investment advice. Thank you! 🙌
 
 ---
 
