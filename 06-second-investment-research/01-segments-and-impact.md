@@ -1,42 +1,57 @@
 # 1. Segments and impact guesstimate
 
-## The four segments among new investors
+## Where Milestone 1 left off
+In Milestone 1 I mapped the business outcome (more long-term, active investors on Groww) to a product outcome: **% of new investors who make a second investment within 30 days**. This milestone asks: *who* among new investors is not coming back, and *why*.
 
-| Segment | Who | What drives the first investment | Typical ticket* | Ability to reinvest in 30 days |
+A few facts from the market work shape the segments:
+- Young people now dominate new sign-ups: **56 of every 100 new investors in 2025 were under 30**, median age ~28 [R6, R7].
+- Groww's base is mostly outside the big metros: **~81% of active users are outside the top-6 cities** [R2].
+- Awareness isn't the bottleneck any more: **63% of households know of at least one market product, but only 9.5% invest** [R8].
+- Even people who start a SIP drop off: for roughly every 4 SIPs registered in 2025, 3 stopped [R10].
+
+## The four segments
+I split new investors by **how money comes in**, because that decides whether a second investment is even possible within 30 days.
+
+| Segment | Who | Usual trigger for the first investment | Typical ticket* | Can they reinvest in 30 days? |
 |---|---|---|---|---|
-| **A. College students** | 18–22, no regular income, pocket money / internships | Reels, finfluencers, friends, curiosity | ₹100–₹500 | Low: no salary, money is irregular |
-| **B. First-job salaried earners** (metro + tier-1) | 22–27, 0–3 years into a salaried job, ₹4–12 LPA | First salary, peer at office, tax season, "I should start" | ₹1,000–₹5,000 | **High**: predictable monthly salary |
-| **C. First-time investors from tier-2/3 cities** | 22–35, salaried or small business, often first in family to invest | Friend/relative, ads, UPI familiarity | ₹500–₹2,000 | Medium: income exists, trust is lower |
-| **D. Gig / self-employed** | Delivery, freelance, creators; any city | Good month, ad, friend | ₹500–₹1,000 | Low–medium: income is lumpy |
+| **A. College students** | 18–22, pocket money or stipend | Reels, finfluencers, friends | ₹100–₹500 | Hardly: no regular income |
+| **B. First-job salaried earners** (any city) | 22–28, 0–3 years into a salaried job | First salary, a colleague, tax-proof deadline | ₹1,000–₹5,000 | **Yes**: salary lands every month |
+| **C. 28+ first-timers in tier-2/3 cities** | Salaried or small business, often the first in the family to invest | Relative, friend, ads, UPI comfort | ₹500–₹2,000 | Partly: income is there, trust is lower |
+| **D. Gig / self-employed** | Delivery, freelance, creators | A good month | ₹500–₹1,000 | Patchy: income is lumpy |
 
-\* Ranges are assumptions for sizing, to be checked against product data.
+\* My assumptions; replace with Groww data if available.
 
-## Guesstimate: where is the biggest prize?
+## Guesstimate
+**Impact = new investors in segment × lift in 30-day repeat rate × 12 × monthly amount**
 
-**Impact = new investors in segment × realistic lift in 30-day repeat rate × annual inflow per extra repeat investor**
+How I got the base number:
+- NSE's unique investor base went from **11 crore (Jan 2025) to ~12 crore (Oct 2025)** [R4, R5], so roughly **11–12 lakh new investors a month** at the exchange level.
+- Groww holds **~26% of NSE active clients** [R1]. If it wins a similar share of new investors, that's about **3,00,000 new investors a month on Groww**. I'm using 3 lakh. (Assumption: share of new ≈ share of active.)
+- Monthly amount for B is anchored to the industry average SIP ticket of roughly ₹2,500–3,000 [R11]; the others are scaled from there by my judgement.
 
-Assumptions (state them out loud; replace with real data if you have it):
-- Platform adds **1,00,000 new investors a month**.
-- A 30-day repeater tends to become a monthly investor (SIP or habit), so annual inflow ≈ 12 × monthly amount.
-- "Realistic lift" = how far a product change can move the repeat rate, given the segment's cash flow. Students and gig workers are capped by money; first-jobbers mostly by behaviour, which a product *can* change.
+| Segment | Share (assumed) | New / month | Today's 30-day repeat (assumed) | Achievable lift | Extra repeaters / month | Monthly amount | **Extra yearly inflow per monthly cohort** |
+|---|---|---|---|---|---|---|---|
+| A. Students | 15% | 45,000 | 15% | +8 pp | 3,600 | ₹500 | **₹2.2 Cr** |
+| B. First-job salaried | 30% | 90,000 | 30% | +15 pp | 13,500 | ₹3,000 | **₹48.6 Cr** |
+| C. Tier-2/3 first-timers 28+ | 40% | 1,20,000 | 20% | +10 pp | 12,000 | ₹1,500 | **₹21.6 Cr** |
+| D. Gig / self-employed | 15% | 45,000 | 18% | +6 pp | 2,700 | ₹1,000 | **₹3.2 Cr** |
 
-| Segment | Share of new investors | New / month | Current 30-day repeat (est.) | Realistic lift | Extra repeaters / month | Monthly amount | Annual inflow per repeater | **Extra annual inflow per monthly cohort** |
-|---|---|---|---|---|---|---|---|---|
-| A. Students | 25% | 25,000 | 15% | +8 pp | 2,000 | ₹500 | ₹6,000 | **₹1.2 Cr** |
-| B. First-job earners | 30% | 30,000 | 30% | +15 pp | 4,500 | ₹3,000 | ₹36,000 | **₹16.2 Cr** |
-| C. Tier-2/3 first-timers | 35% | 35,000 | 20% | +10 pp | 3,500 | ₹1,500 | ₹18,000 | **₹6.3 Cr** |
-| D. Gig / self-employed | 10% | 10,000 | 18% | +6 pp | 600 | ₹1,000 | ₹12,000 | **₹0.7 Cr** |
+Over a year of cohorts (×12): **B ≈ ₹583 Cr**, C ≈ ₹259 Cr, D ≈ ₹39 Cr, A ≈ ₹26 Cr of extra investment flowing through Groww.
 
-Over 12 monthly cohorts: **B ≈ ₹194 Cr** of extra annual inflow vs **C ≈ ₹76 Cr**, **A ≈ ₹14 Cr**, **D ≈ ₹9 Cr**.
+Why I set the lifts the way I did: A and D are capped by cash, so even a great product can't move them much. B's people *have* the money every month; if they don't come back, the reason is behaviour or friction, which is exactly what a product team can work on.
 
-### Sensitivity check
-- If the lift for B is only **+8 pp** (half), B still adds 2,400 repeaters × ₹36,000 = **₹8.6 Cr / cohort**, more than C at full lift.
-- C only beats B if C's monthly amount rises above ~₹3,900 or B's lift falls below ~6 pp.
+### What if I'm wrong?
+- Halve B's lift to +7.5 pp → still ₹24.3 Cr per cohort, more than C at its full lift.
+- C only overtakes B if C's monthly amount goes above ~₹3,400 **or** B's lift falls below ~7 pp.
+- If Groww's share of new investors is lower than 26%, every number drops by the same proportion; the ranking doesn't change.
+
+### Why this matters to Groww's revenue
+Most of Groww's revenue is broking (84.5% in FY25) [R3], and mutual funds on Groww are direct plans. So the inflow number above is a proxy for **engaged users**, not direct revenue. A user who invests every month keeps opening the app, and that is the user who later tries stocks, ETFs, MTF or other products, which is how Groww earns (this links back to the KPI tree in Milestone 1).
 
 ## Decision: focus on **B. First-job salaried earners**
-1. **Highest value per user won back.** Predictable salary → can invest every month; ticket is ~2× tier-2/3, ~6× students.
-2. **The gap is behaviour, not money.** They *can* reinvest; if they don't, the reason is something a product can fix (prompts, confidence, set-up friction).
-3. **Habit compounds.** A salary-day habit started at 23 has the longest lifetime value of any segment.
-4. **Reachable in 2 weeks.** Colleagues, college alumni groups, LinkedIn, office Slack/WhatsApp groups — enough for 30+ survey responses and 6 interviews.
+1. **Largest prize per user won back**: predictable salary and about 2× the ticket of segment C.
+2. **The gap is fixable by product**: they can invest again; something in the experience or their habits stops them.
+3. **It's where the market is going**: most new investors are under 30 [R6].
+4. **I can reach them in 2 weeks**: college batchmates, friends' offices, LinkedIn.
 
-**Not the largest segment** (C is larger), but the highest impact. C is the natural next segment, and trust issues found there may differ.
+C is bigger in headcount and is Groww's core geography [R2], so it's the obvious next segment to study. Its problem is more likely trust than habit, which needs a different research plan.

@@ -16,6 +16,8 @@
 
 **Q4. When did you make your first-ever investment through an app (mutual fund, stocks, digital gold, ETF etc.)?** — Within the last 3 months · 3–6 months ago · 6–12 months ago · More than a year ago · I haven't invested yet *(haven't → thank-you page)*
 
+**Q4b. Which app did you use for that first investment?** — Groww · Zerodha · Upstox · Angel One · Paytm Money · INDmoney · A bank app · Other
+
 ### Section 2 — The first investment
 **Q5. What made you make that first investment?** (pick up to 2) — My first salary / bonus · A friend or colleague · A reel / YouTube / finfluencer · Tax saving deadline · Market news / everyone was talking about it · Family told me · An app ad or offer · Other
 

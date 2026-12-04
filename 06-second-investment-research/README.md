@@ -1,8 +1,8 @@
-# 🔁 Who doesn't come back for a second investment, and why
+# 🔁 Groww, Milestone 2: who doesn't come back for a second investment, and why
 
 **Skills shown:** User segmentation · Guesstimates / impact sizing · Hypothesis framing · Survey design · User interviews · Problem Framing Canvas
 
-> **Outcome (from the market-mapping phase).** Get new investors to make a **second investment within 30 days** of their first.
+> **Outcome (from Milestone 1, market + KPI tree).** Get new investors to make a **second investment within 30 days** of their first.
 > **This phase (2 weeks).** Find out *who* stops after one investment and *why*, then frame the real problem.
 
 ## What's in this folder
@@ -14,6 +14,8 @@
 | 4 | [04-interview-guide.md](04-interview-guide.md) | Screener + 35-min screen-share interview guide + note template |
 | 5 | [05-synthesis-template.md](05-synthesis-template.md) | Hypothesis scorecard, affinity map, and Problem Framing Canvas (draft) |
 | 6 | [analyze_survey.py](analyze_survey.py) | Turns the Google Forms CSV export into the numbers for deck slide 2 |
+| 7 | [milestone-2-slide-content.md](milestone-2-slide-content.md) | What goes on each of the 3 slides, with speaker notes |
+| 8 | [references.md](references.md) | Every external source used, with links |
 
 ## Research ethics (applies to every step)
 - **Learning, not advising.** Never tell anyone what to invest in, even if asked. Say: *"I'm here to learn how you use it — I'm not able to give advice."*
