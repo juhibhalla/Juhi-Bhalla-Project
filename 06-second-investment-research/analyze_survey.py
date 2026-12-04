@@ -26,7 +26,7 @@ Q = {
     "easier": "In one line, what would have made it easier",
 }
 
-KEEP_AGE = {"22–24", "25–27", "22-24", "25-27"}
+KEEP_AGE = {"22–24", "25–28", "22-24", "25-28"}
 
 
 def col(header, key):

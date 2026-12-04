@@ -21,13 +21,13 @@ Write each interview observation on a sticky note (one fact or quote per note), 
 > Built from hypotheses so you can see the shape. **Replace every line in [brackets] with what you actually found**, and move it into the canvas template shared in Tasks if its boxes differ.
 
 ### Look inward
-- **What is the problem? (symptoms)** First-job salaried earners (22–27) make one investment and [__% of survey respondents] do not invest again within 30 days, even though they get a salary every month.
+- **What is the problem? (symptoms)** First-job salaried earners (22–28) make one investment and [__% of survey respondents] do not invest again within 30 days, even though they get a salary every month.
 - **How are we part of the problem?** The app celebrates the *first* purchase, then shows a portfolio value from day 1; nothing connects the next salary day to the next investment. [Add what you saw on screen.]
 - **Why haven't we solved it yet?** We measure activation as "first investment" — the job looks done. Our nudges are generic (market news, new funds), not tied to the user's pay cycle. [Edit.]
 - **Our assumptions / biases:** We assume people stop because they lack money or knowledge. [Did research confirm or break this?]
 
 ### Look outward
-- **Who experiences it?** Salaried 22–27, first job ≤ 3 years, started via [top trigger from Q5].
+- **Who experiences it?** Salaried 22–28, first job ≤ 3 years, started via [top trigger from Q5].
 - **Who else has it?** Tier-2/3 first-timers; students (but their blocker is cash, not habit).
 - **Who doesn't have it — and why?** Those who set up a SIP in week 1 ([__%] of respondents) — the decision was made once and then automatic. [Contrast with your 2 "came back" interviewees.]
 - **Who has been left out?** People whose SIP/autopay failed silently, and those who decided based on early negative returns. [Edit.]

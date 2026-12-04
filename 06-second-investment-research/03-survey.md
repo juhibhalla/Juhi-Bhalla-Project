@@ -8,7 +8,7 @@
 ---
 
 ### Section 1 — Screener (end the form if the answer disqualifies)
-**Q1. How old are you?** — Under 22 · 22–24 · 25–27 · 28–30 · Over 30 *(keep 22–27; Over 30 / Under 22 → thank-you page)*
+**Q1. How old are you?** — Under 22 · 22–24 · 25–28 · Over 28 *(keep 22–28; Under 22 / Over 28 → thank-you page)*
 
 **Q2. What best describes your work?** — Salaried full-time job · Internship · Freelance / self-employed · Student · Not working *(keep: Salaried)*
 
@@ -61,7 +61,7 @@
 | Channel | Why | Expected |
 |---|---|---|
 | Own college alumni WhatsApp / Telegram groups (batches graduated in the last 3 years) | Exact segment | 12–15 |
-| Friends' office groups (ask 5 friends to forward) | Snowball into salaried 22–27 | 10–12 |
+| Friends' office groups (ask 5 friends to forward) | Snowball into salaried 22–28 | 10–12 |
 | LinkedIn post + DMs to recent grads in your network | Reach beyond friends | 6–8 |
 | Reddit communities for Indian personal-finance beginners, where community rules allow surveys | Broader, less biased | 5–8 |
 

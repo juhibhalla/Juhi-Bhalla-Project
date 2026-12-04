@@ -16,6 +16,7 @@
 | 6 | [analyze_survey.py](analyze_survey.py) | Turns the Google Forms CSV export into the numbers for deck slide 2 |
 | 7 | [milestone-2-slide-content.md](milestone-2-slide-content.md) | What goes on each of the 3 slides, with speaker notes |
 | 8 | [references.md](references.md) | Every external source used, with links |
+| 9 | [deliverables/](deliverables/) | Draft deck PDF and printable survey PDF |
 
 ## Research ethics (applies to every step)
 - **Learning, not advising.** Never tell anyone what to invest in, even if asked. Say: *"I'm here to learn how you use it — I'm not able to give advice."*
